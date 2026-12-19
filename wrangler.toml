@@ -6,7 +6,6 @@ workers_dev = true
 
 [[kv_namespaces]]
 binding = "KV"
-id = "2201c97b22f246af9863c188eac94658"
 
 [[durable_objects.bindings]]
 name = "LiveCounter"
