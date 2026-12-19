@@ -795,7 +795,15 @@ async function handleMyRoute(req, env, ctx, originalFetch){
       }
     } catch(e){ /* fall through */ }
 
-    let res = await _origFetch.call(this, req, env, ctx);
+    let res;
+    try {
+      res = await _origFetch.call(this, req, env, ctx);
+    } catch (e) {
+      // Show the real error instead of Cloudflare's generic 1101 page.
+      const msg = String((e && e.message) || e);
+      console.log('[wolf] fatal: ' + msg + ' | ' + String((e && e.stack) || '').slice(0, 600));
+      return new Response('MASTER YOUSEF WOLF - startup/runtime error:\n' + msg + '\n\n' + String((e && e.stack) || '').slice(0, 800), { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+    }
 
     try {
       const ct = res.headers && res.headers.get ? res.headers.get('content-type') : '';
